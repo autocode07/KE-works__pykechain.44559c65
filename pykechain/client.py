@@ -879,7 +879,8 @@ class Client(object):
         :raises NotFoundError: When no `ServiceExecution` object is found
         :raises MultipleFoundError: When more than a single `ServiceExecution` object is found
         """
-        return self._retrieve_singular(self.service_executions, *args, **kwargs)
+        """TODO: Implement this function"""
+        pass
 
     def users(self, username: Optional[Text] = None, pk: Optional[Text] = None, **kwargs) -> List[User]:
         """

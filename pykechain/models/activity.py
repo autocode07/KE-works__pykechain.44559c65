@@ -294,7 +294,7 @@ class Activity(TreeObject, TagsMixin, Activity2):
             self._parent = self._client.activity(pk=self.parent_id, scope=self.scope_id)
         return self._parent
 
-    def children(self, **kwargs) -> List['Activity']:
+    def children(self, **kwargs) ->List['Activity']:
         """Retrieve the direct activities of this subprocess.
 
         It returns a combination of Tasks (a.o. UserTasks) and Subprocesses on the direct descending level.
@@ -315,17 +315,8 @@ class Activity(TreeObject, TagsMixin, Activity2):
         >>> children = task.children(name__icontains='more work')
 
         """
-        if self.activity_type != ActivityType.PROCESS:
-            raise NotFoundError("Only subprocesses can have children, please choose a subprocess instead of a '{}' "
-                                "(activity '{}')".format(self.activity_type, self.name))
-        if not kwargs:
-            if self._cached_children is None:
-                self._cached_children = self._client.activities(parent_id=self.id, scope=self.scope_id, **kwargs)
-                for child in self._cached_children:
-                    child._parent = self
-            return self._cached_children
-        else:
-            return self._client.activities(parent_id=self.id, scope=self.scope_id, **kwargs)
+        """TODO: Implement this function"""
+        pass
 
     def child(self,
               name: Optional[Text] = None,

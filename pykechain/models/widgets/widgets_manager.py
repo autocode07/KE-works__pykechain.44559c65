@@ -129,21 +129,6 @@ class WidgetsManager(Iterable):
     def __contains__(self, item: Widget) -> bool:
         return item in self._widgets
 
-    def create_widgets(self, widgets: List[Dict]) -> List[Widget]:
-        """
-        Create widgets in bulk.
-
-        :param widgets: list of dicts defining the configuration per widget.
-        :type widgets: List[Dict]
-        :returns list of widgets
-        :rtype: List[Widget]
-        """
-        # Insert the current widget
-        for widget in widgets:
-            widget["activity"] = self.activity
-
-        return self._client.create_widgets(widgets=widgets)
-
     def create_widget(self, *args, **kwargs) -> Widget:
         """Create a widget inside an activity.
 
@@ -849,46 +834,6 @@ class WidgetsManager(Iterable):
 
         return widget
 
-    def add_html_widget(self,
-                        html: Optional[Text],
-                        title: TITLE_TYPING = None,
-                        parent_widget: Optional[Union[Widget, Text]] = None,
-                        **kwargs) -> Widget:
-        """
-        Add a KE-chain HTML widget to the widget manager.
-
-        The widget will be saved to KE-chain.
-
-        :param html: The text that will be shown by the widget.
-        :type html: basestring or None
-        :param title: A custom title for the text panel::
-            * None (default): No title
-            * String value: Custom title
-        :type title: basestring or None
-        :param parent_widget: (O) parent of the widget for Multicolumn and Multirow widget.
-        :type parent_widget: Widget or basestring or None
-        :param kwargs: additional keyword arguments to pass
-        :return: newly created widget
-        :rtype: Widget
-        :raises IllegalArgumentError: when incorrect arguments are provided
-        :raises APIError: When the widget could not be created.
-        """
-        check_text(html, "html")
-
-        meta = _initiate_meta(kwargs, activity=self.activity)
-        meta, title = _set_title(meta, title=title, **kwargs)
-
-        meta["htmlContent"] = html
-
-        widget = self.create_widget(
-            widget_type=WidgetTypes.HTML,
-            title=title,
-            meta=meta,
-            parent=parent_widget,
-            **kwargs,
-        )
-        return widget
-
     def add_notebook_widget(self,
                             notebook: 'Service',
                             title: TITLE_TYPING = False,
@@ -1316,60 +1261,6 @@ class WidgetsManager(Iterable):
             readable_models=[attachment_property.model_id] if not editable else None,
             writable_models=[attachment_property.model_id] if editable else None,
             **kwargs,
-        )
-        return widget
-
-    def add_card_widget(self,
-                        image: Optional['AttachmentProperty'] = None,
-                        title: TITLE_TYPING = False,
-                        parent_widget: Optional[Union[Widget, Text]] = None,
-                        description: Optional[Union[Text, bool]] = None,
-                        link: Optional[Union[type(None), Text, bool, KEChainPages]] = None,
-                        link_value: Optional[CardWidgetLinkValue] = None,
-                        link_target: Optional[Union[Text, LinkTargets]] = LinkTargets.SAME_TAB,
-                        image_fit: Optional[Union[Text, ImageFitValue]] = ImageFitValue.CONTAIN,
-                        **kwargs) -> Widget:
-        """
-        Add a KE-chain Card widget to the WidgetManager and the activity.
-
-        The widget will be saved in KE-chain.
-
-        :param image: AttachmentProperty providing the source of the image shown in the card widget.
-        :param title: A custom title for the card widget
-            * False (default): Card name
-            * String value: Custom title
-            * None: No title
-        :param description: Custom text shown below the image in the card widget
-            * False (default): Card name
-            * String value: Custom title
-            * None: No title
-        :param link: Where the card widget refers to. This can be one of the following:
-            * None (default): no link
-            * task: another KE-chain task, provided as an Activity object or its UUID
-            * String value: URL to a webpage
-            * KE-chain page: built-in KE-chain page of the current scope
-        :param parent_widget: (O) parent of the widget for Multicolumn and Multirow widget.
-        :type parent_widget: Widget or basestring or None
-        :param link_value: Overwrite the default link value (obtained from the type of the link)
-        :type link_value: CardWidgetLinkValue
-        :param link_target: how the link is opened, one of the values of CardWidgetLinkTarget enum.
-        :type link_target: CardWidgetLinkTarget
-        :param image_fit: how the image on the card widget is displayed
-        :type image_fit: ImageFitValue
-        :return: Card Widget
-        """
-        meta = _initiate_meta(kwargs, activity=self.activity)
-        meta, title = _set_title(meta, title=title, **kwargs)
-        meta = _set_description(meta, description=description, **kwargs)
-        meta = _set_link(meta, link=link, link_value=link_value, link_target=link_target, **kwargs)
-        meta = _set_image(meta, image=image, image_fit=image_fit, **kwargs)
-
-        widget = self.create_widget(
-            widget_type=WidgetTypes.CARD,
-            meta=meta,
-            title=title,
-            parent=parent_widget,
-            **kwargs
         )
         return widget
 

@@ -134,4 +134,5 @@ class InvalidVisualEffect(VisualEffect):
         :param applyCss: (optional) class to apply, defaults to 'invalid'
         :type applyCss: basestring
         """
-        super(InvalidVisualEffect, self).__init__(json=json, applyCss=applyCss, **kwargs)
+        """TODO: Implement this function"""
+        pass

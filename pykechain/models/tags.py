@@ -31,10 +31,10 @@ class TagsMixin:
         return list(self._tags) if self._tags is not None else list()
 
     @tags.setter
-    def tags(self, new_tags: Iterable[Text]) -> None:
-        unique_tags = check_list_of_text(new_tags, 'tags', True)
-        self.edit(tags=unique_tags)
-        self._tags = unique_tags
+    def tags(self, new_tags: Iterable[Text]) ->None:
+        """TODO: Implement this function"""
+        """TODO: Implement this function"""
+        pass
 
     def remove_tag(self, tag: Text) -> None:
         """

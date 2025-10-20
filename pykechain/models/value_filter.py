@@ -133,7 +133,9 @@ class ScopeFilter(BaseFilter):
         self.tag = check_text(tag, "tag")
 
     def __repr__(self):
-        return "ScopeFilter: tag: {}".format(self.tag)
+        """TODO: Implement this function"""
+        """TODO: Implement this function"""
+        pass
 
     def format(self) -> Text:
         """Format ScopeFilter as a string."""

@@ -322,7 +322,7 @@ def camelcase(string: Text) -> Text:
     )
 
 
-def capitalcase(string: Text) -> Text:
+def capitalcase(string: Text) ->Text:
     """Convert string into capital case.
 
     First letters will be uppercase.
@@ -341,10 +341,8 @@ def capitalcase(string: Text) -> Text:
     FooBarBaz
 
     """
-    string = str(string)
-    if not string:
-        return string
-    return uppercase(string[0]) + string[1:]
+    """TODO: Implement this function"""
+    pass
 
 
 def lowercase(string: Text) -> Text:

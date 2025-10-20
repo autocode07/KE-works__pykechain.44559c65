@@ -174,13 +174,14 @@ class PropertyValidator(BaseValidator):
         """
         return not self.is_valid(value)
 
-    def get_reason(self) -> AnyStr:
+    def get_reason(self) ->AnyStr:
         """Retrieve the reason of the (in)validation.
 
         :return: reason text
         :rtype: basestring
         """
-        return self._validation_reason
+        """TODO: Implement this function"""
+        pass
 
     def _logic(self, value: Optional[Any] = None) -> Tuple[Optional[bool], Text]:
         """Process the inner logic of the validator.

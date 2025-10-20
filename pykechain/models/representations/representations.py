@@ -64,7 +64,7 @@ class LinkTarget(BaseRepresentation):
     rtype = PropertyRepresentation.LINK_TARGET
     _config_value_key = "target"
 
-    def validate_representation(self, value: LinkTargets) -> None:
+    def validate_representation(self, value: LinkTargets) ->None:
         """
         Validate whether the representation value can be set.
 
@@ -72,12 +72,8 @@ class LinkTarget(BaseRepresentation):
         :type value: LinkTargets
         :return: None
         """
-        if value not in LinkTargets.values():
-            raise IllegalArgumentError(
-                '{} value "{}" is not correct: Not a CardWidgetLinkTarget option.'.format(
-                    self.__class__.__name__, value
-                )
-            )
+        """TODO: Implement this function"""
+        pass
 
 
 class ButtonRepresentation(BaseRepresentation):

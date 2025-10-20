@@ -415,37 +415,11 @@ class Widget(BaseInScope):
         return moved_widget
 
     @staticmethod
-    def _validate_excel_export_inputs(
-            target_dir: Text,
-            file_name: Text,
-            user: 'User',
-            default_file_name: Callable,
-    ) -> Tuple[
-        Text, Text, 'User'
-    ]:
+    def _validate_excel_export_inputs(target_dir: Text, file_name: Text, user:
+        'User', default_file_name: Callable) ->Tuple[Text, Text, 'User']:
         """Check, convert and return the inputs for the Excel exporter functions."""
-        if target_dir is None:
-            target_dir = os.getcwd()
-        elif not isinstance(target_dir, str) or not os.path.isdir(target_dir):
-            raise IllegalArgumentError('`target_dir` must be a valid directory.')
-
-        if file_name is None:
-            file_name = default_file_name()
-        else:
-            if not isinstance(file_name, str):
-                raise IllegalArgumentError('`file_name` must be a string, "{}" is not.'.format(file_name))
-            elif '.xls' in file_name:
-                file_name = file_name.split('.xls')[0]
-            file_name = slugify_ref(file_name)
-
-        if not file_name.endswith('.xlsx'):
-            file_name += '.xlsx'
-
-        from pykechain.models import User
-        if user is not None and not isinstance(user, User):
-            raise IllegalArgumentError('`user` must be a Pykechain User object, "{}" is not.'.format(user))
-
-        return target_dir, file_name, user
+        """TODO: Implement this function"""
+        pass
 
     def download_as_excel(
             self,
